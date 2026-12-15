@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082b25">
+<title>MONEYWISE — Make smarter moves</title>
+<style>
+:root{--ink:#10251f;--muted:#718079;--green:#0b5b45;--green2:#dff3e9;--gold:#d9b45b;--paper:#f5f7f4;--white:#fff;--line:#e6ece7;--navy:#082b25}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;min-height:100vh;display:grid;grid-template-columns:238px 1fr}
+.sidebar{background:var(--navy);color:#eaf4ee;padding:28px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:10px;padding:0 10px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#d9b45b,#f4dfa0);display:grid;place-items:center;color:#123c30;font-weight:900}.brand strong{letter-spacing:1.6px;font-size:17px}.brand small{display:block;color:#a9c1b5;font-size:10px;letter-spacing:2px}
+.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#b8cbc1;text-align:left;padding:12px 13px;border-radius:11px;font-weight:600}.nav button.active,.nav button:hover{background:#174638;color:#fff}.nav span{display:inline-block;width:27px}.side-note{margin-top:auto;border:1px solid #2a5144;border-radius:15px;padding:15px;color:#c5d8ce;font-size:12px}.side-note b{color:#f2d88f;display:block;margin-bottom:5px}
+main{padding:30px 34px 50px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.top h1{font-size:27px;margin:4px 0 0;letter-spacing:-.7px}.top-right{display:flex;align-items:center;gap:10px}.currency{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;color:var(--ink)}
+.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:17px}.card{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 5px 20px #173c2610}.balance{grid-column:span 6;background:linear-gradient(135deg,#0b5b45,#082b25);color:#fff;border:0;position:relative;overflow:hidden}.balance:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff20;border-radius:50%;right:-65px;top:-95px;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff06}.balance .eyebrow{color:#b6d7c7}.amount{font-size:36px;font-weight:800;letter-spacing:-1px;margin:10px 0}.balance p{color:#c6ddd2;margin:0;font-size:13px}.stat{grid-column:span 3}.stat label{color:var(--muted);font-size:12px;font-weight:650}.stat strong{display:block;font-size:24px;margin:9px 0 2px}.positive{color:var(--green)}.negative{color:#bd654d}.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 13px}.section-head h2{font-size:17px;margin:0}.sub{font-size:12px;color:var(--muted)}.btn{border:0;border-radius:10px;background:var(--green);color:white;padding:10px 14px;font-weight:700}.btn.gold{background:var(--gold);color:#18372d}.btn.light{background:var(--green2);color:var(--green)}.btn.small{padding:7px 10px;font-size:12px}.wide{grid-column:span 7}.narrow{grid-column:span 5}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row strong{font-size:13px}.row small{display:block;color:var(--muted);font-size:11px}.pill{font-size:10px;padding:4px 8px;border-radius:99px;background:var(--green2);color:var(--green);font-weight:750}.progress{height:8px;background:#edf1ed;border-radius:20px;overflow:hidden;margin:9px 0 5px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#0b5b45,#70b996);border-radius:20px}.goal{margin:14px 0}.goal-top{display:flex;justify-content:space-between;font-size:13px}.empty{color:var(--muted);font-size:13px;padding:16px 0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:5px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff;color:var(--ink)}.field.full{grid-column:1/-1}.form-actions{display:flex;gap:9px;margin-top:15px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px}.lesson{padding:17px;border:1px solid var(--line);border-radius:14px;margin:10px 0;background:#fff}.lesson h3{font-size:14px;margin:8px 0 4px}.lesson p{font-size:12px;color:var(--muted);margin:0}.lesson .pill{display:inline-block}.tip{background:#fff8e8;border:1px solid #f1e3bd;border-radius:15px;padding:17px;color:#5c4a20}.tip b{display:block;margin-bottom:4px}.notice{font-size:11px;color:var(--muted);margin-top:18px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#10251f;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}.mobile-head{display:none}
+@media(max-width:780px){.shell{display:block}.sidebar{position:sticky;top:0;z-index:5;padding:10px 12px;display:block}.brand{padding:0 4px}.brand small{display:none}.nav{display:flex;overflow:auto;margin-top:10px;gap:5px}.nav button{white-space:nowrap;padding:9px 10px;font-size:12px}.nav span{width:20px}.side-note{display:none}main{padding:22px 15px 40px}.top h1{font-size:23px}.balance{grid-column:span 12}.stat{grid-column:span 6}.wide,.narrow{grid-column:span 12}.top{align-items:flex-start}.top-right{flex-direction:column;align-items:flex-end}.amount{font-size:31px}}
+@media(max-width:420px){.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.top h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">M</div><div><strong>MONEYWISE</strong><small>SMARTER MONEY HABITS</small></div></div>
+ <nav class="nav" aria-label="Main navigation">
+  <button class="active" data-view="dashboard"><span>⌂</span>Overview</button>
+  <button data-view="transactions"><span>↕</span>Transactions</button>
+  <button data-view="budget"><span>▤</span>Budget</button>
+  <button data-view="goals"><span>◎</span>Savings goals</button>
+  <button data-view="learn"><span>✦</span>Money school</button>
+ </nav>
+ <div class="side-note"><b>Small steps add up.</b>Every money decision is a chance to build a habit that supports your goals.</div>
+</aside>
+<main>
+ <header class="top"><div><div class="eyebrow">Your money, made clearer</div><h1 id="pageTitle">Good money habits start here.</h1></div><div class="top-right"><select class="currency" id="currency" aria-label="Currency"><option value="GYD">GYD $</option><option value="USD">USD $</option><option value="TTD">TTD $</option><option value="BBD">BBD $</option><option value="GBP">GBP £</option><option value="EUR">EUR €</option></select></div></header>
+
+ <section class="view active" id="dashboard">
+  <div class="grid">
+   <div class="card balance"><div class="eyebrow">Available balance · demo tracker</div><div class="amount" id="balance">$0</div><p>Based on the income and expenses you enter.</p></div>
+   <div class="card stat"><label>Money in</label><strong class="positive" id="income">$0</strong><span class="sub">Total recorded income</span></div>
+   <div class="card stat"><label>Money out</label><strong class="negative" id="expense">$0</strong><span class="sub">Total recorded expenses</span></div>
+   <div class="card wide"><div class="section-head" style="margin:0 0 8px"><h2>Recent activity</h2><button class="btn light small" data-go="transactions">View all</button></div><div id="recent"></div></div>
+   <div class="card narrow"><div class="section-head" style="margin:0 0 8px"><h2>Your savings goals</h2><button class="btn light small" data-go="goals">Manage</button></div><div id="goalPreview"></div></div>
+  </div>
+  <div class="section-head"><h2>A little money wisdom</h2><span class="pill">Daily reminder</span></div>
+  <div class="tip"><b>Pause before you purchase.</b>Before buying something non-essential, check whether it fits your budget and whether it moves you closer to a goal you care about.</div>
+ </section>
+
+ <section class="view" id="transactions">
+  <div class="card"><div class="section-head" style="margin-top:0"><div><h2>Add a transaction</h2><div class="sub">Record income or spending to understand your habits.</div></div></div>
+   <form id="txForm"><div class="formgrid">
+    <div class="field"><label for="txType">Type</label><select id="txType"><option value="expense">Expense</option><option value="income">Income</option></select></div>
+    <div class="field"><label for="txAmount">Amount</label><input id="txAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 2500" required></div>
+    <div class="field"><label for="txName">What was it for?</label><input id="txName" maxlength="60" placeholder="e.g. Lunch, allowance" required></div>
+    <div class="field"><label for="txCategory">Category</label><select id="txCategory"><option>Food</option><option>Transport</option><option>School</option><option>Bills</option><option>Shopping</option><option>Entertainment</option><option>Savings</option><option>Other</option><option>Work</option><option>Allowance</option></select></div>
+   </div><div class="form-actions"><button class="btn" type="submit">Add transaction</button></div></form>
+  </div>
+  <div class="section-head"><h2>All transactions</h2><span class="sub" id="txCount">0 entries</span></div>
+  <div class="card table-wrap"><table><thead><tr><th>Description</th><th>Category</th><th>Type</th><th>Amount</th><th></th></tr></thead><tbody id="txRows"></tbody></table><div id="txEmpty" class="empty">No transactions yet. Add your first one above.</div></div>
+ </section>
+
+ <section class="view" id="budget">
+  <div class="card"><div class="section-head" style="margin-top:0"><div><h2>Monthly spending plan</h2><div class="sub">Set a limit that makes sense for your income and needs.</div></div></div>
+   <form id="budgetForm"><div class="formgrid"><div class="field"><label for="budgetCategory">Category</label><select id="budgetCategory"><option>Food</option><option>Transport</option><option>School</option><option>Bills</option><option>Shopping</option><option>Entertainment</option><option>Other</option></select></div><div class="field"><label for="budgetLimit">Monthly limit</label><input id="budgetLimit" type="number" min="0.01" step="0.01" placeholder="e.g. 12000" required></div></div><div class="form-actions"><button class="btn" type="submit">Save budget</button></div></form>
+  </div>
+  <div class="section-head"><h2>Budget progress</h2></div><div class="card" id="budgetList"></div>
+ </section>
+
+ <section class="view" id="goals">
+  <div class="card"><div class="section-head" style="margin-top:0"><div><h2>Create a savings goal</h2><div class="sub">Give your saving a purpose, a target and a plan.</div></div></div>
+   <form id="goalForm"><div class="formgrid"><div class="field"><label for="goalName">Goal name</label><input id="goalName" maxlength="50" placeholder="e.g. New laptop" required></div><div class="field"><label for="goalTarget">Target amount</label><input id="goalTarget" type="number" min="0.01" step="0.01" placeholder="e.g. 80000" required></div><div class="field"><label for="goalSaved">Already saved</label><input id="goalSaved" type="number" min="0" step="0.01" value="0"></div></div><div class="form-actions"><button class="btn" type="submit">Create goal</button></div></form>
+  </div>
+  <div class="section-head"><h2>Your goals</h2></div><div class="card" id="goalList"></div>
+ </section>
+
+ <section class="view" id="learn">
+  <div class="section-head" style="margin-top:0"><div><h2>Money school</h2><div class="sub">Short lessons for stronger everyday money habits.</div></div></div>
+  <article class="lesson"><span class="pill">Lesson 01 · Budgeting</span><h3>Give every dollar a purpose</h3><p>A budget is a plan for your money. Start with what comes in, list essential costs, set aside a realistic amount for saving, then decide what remains for flexible spending. Adjust it when life changes.</p></article>
+  <article class="lesson"><span class="pill">Lesson 02 · Needs and wants</span><h3>Know the difference</h3><p>Needs are essentials such as food, basic transport and school costs. Wants can make life enjoyable, but they should fit after essentials and priorities are covered. The right balance depends on your situation.</p></article>
+  <article class="lesson"><span class="pill">Lesson 03 · Saving</span><h3>Start small and stay consistent</h3><p>You do not need a huge amount to begin. Choose a reachable goal, decide how much you can regularly set aside, and track your progress. Keep some flexibility for unexpected needs.</p></article>
+  <article class="lesson"><span class="pill">Lesson 04 · Spending</span><h3>Use a pause before buying</h3><p>For non-essential purchases, pause and ask: Is it in my plan? Do I still want it after waiting? What would I give up to pay for it? A little time can help you make a more intentional choice.</p></article>
+  <article class="lesson"><span class="pill">Lesson 05 · Safety</span><h3>Protect your financial information</h3><p>Never share passwords, PINs or one-time codes. Be careful with unexpected money requests and offers that promise guaranteed returns. Ask a trusted adult or qualified professional if something feels unclear.</p></article>
+  <div class="notice">Educational information only. MONEYWISE does not provide personalized investment, tax or legal advice.</div>
+ </section>
+ <p class="notice">MONEYWISE prototype · Your entries stay in this browser on this device. This demo does not connect to a bank or send data to a server. Use sample amounts until you are comfortable testing it.</p>
+</main></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id);
+const defaults={currency:"GYD",transactions:[],budgets:[],goals:[]};
+let state;
+try{state={...defaults,...JSON.parse(localStorage.getItem("moneywise-data")||"{}")}}catch(e){state={...defaults}}
+const symbols={GYD:"$",USD:"$",TTD:"$",BBD:"$",GBP:"£",EUR:"€"};
+const money=n=>(symbols[state.currency]||"$")+Number(n||0).toLocaleString(undefined,{maximumFractionDigits:2});
+function save(){localStorage.setItem("moneywise-data",JSON.stringify(state));render()}
+function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900)}
+function totals(){let inc=state.transactions.filter(t=>t.type==="income").reduce((a,t)=>a+t.amount,0),out=state.transactions.filter(t=>t.type==="expense").reduce((a,t)=>a+t.amount,0);return{inc,out,bal:inc-out}}
+function render(){
+ $("currency").value=state.currency;let t=totals();
+ $("balance").textContent=money(t.bal);$("income").textContent=money(t.inc);$("expense").textContent=money(t.out);
+ let recent=[...state.transactions].reverse().slice(0,4);
+ $("recent").innerHTML=recent.length?recent.map(x=>`<div class="row"><div><strong>${esc(x.name)}</strong><small>${esc(x.category)} · ${new Date(x.date).toLocaleDateString()}</small></div><b class="${x.type==="income"?"positive":"negative"}">${x.type==="income"?"+":"−"}${money(x.amount)}</b></div>`).join(""):'<div class="empty">Your recent activity will appear here.</div>';
+ $("txRows").innerHTML=[...state.transactions].reverse().map((x,i)=>`<tr><td><strong>${esc(x.name)}</strong><br><span class="sub">${new Date(x.date).toLocaleDateString()}</span></td><td>${esc(x.category)}</td><td>${x.type}</td><td class="${x.type==="income"?"positive":"negative"}">${x.type==="income"?"+":"−"}${money(x.amount)}</td><td><button class="btn light small" onclick="removeTx(${state.transactions.length-1-i})" aria-label="Delete transaction">Delete</button></td></tr>`).join("");
+ $("txEmpty").style.display=state.transactions.length?"none":"block";$("txCount").textContent=state.transactions.length+" entries";
+ const goals=state.goals;
+ $("goalPreview").innerHTML=goals.length?goals.slice(0,2).map(goalHTML).join(""):'<div class="empty">Your first savings goal starts with a plan.</div>';
+ $("goalList").innerHTML=goals.length?goals.map((g,i)=>goalHTML(g,i,true)).join(""):'<div class="empty">No savings goals yet. Create one above.</div>';
+ $("budgetList").innerHTML=state.budgets.length?state.budgets.map((b,i)=>{let spent=state.transactions.filter(x=>x.type==="expense"&&x.category===b.category).reduce((a,x)=>a+x.amount,0),pct=Math.min(100,b.limit?spent/b.limit*100:0);return `<div class="goal"><div class="goal-top"><strong>${esc(b.category)}</strong><span>${money(spent)} / ${money(b.limit)}</span></div><div class="progress"><i style="width:${pct}%"></i></div><div class="sub">${spent>b.limit?"Over your set limit — review your plan.":Math.round(pct)+"% of your limit used."} <button class="btn light small" onclick="removeBudget(${i})">Remove</button></div></div>`}).join(""):'<div class="empty">Set a category limit to see your progress.</div>';
+}
+function goalHTML(g,i,del=false){let pct=Math.min(100,g.target?g.saved/g.target*100:0);return `<div class="goal"><div class="goal-top"><strong>${esc(g.name)}</strong><span>${Math.round(pct)}%</span></div><div class="progress"><i style="width:${pct}%"></i></div><div class="goal-top sub"><span>${money(g.saved)} saved</span><span>Target ${money(g.target)}</span></div>${del?`<div style="margin-top:8px;display:flex;gap:8px"><button class="btn light small" onclick="addToGoal(${i})">Add savings</button><button class="btn light small" onclick="removeGoal(${i})">Delete</button></div>`:""}</div>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+window.removeTx=i=>{state.transactions.splice(i,1);save();toast("Transaction removed")};
+window.removeBudget=i=>{state.budgets.splice(i,1);save();toast("Budget removed")};
+window.removeGoal=i=>{state.goals.splice(i,1);save();toast("Goal removed")};
+window.addToGoal=i=>{let val=Number(prompt("How much would you like to add?"));if(Number.isFinite(val)&&val>0){state.goals[i].saved+=val;save();toast("Savings updated")}};
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===id));$("pageTitle").textContent=({dashboard:"Good money habits start here.",transactions:"Know where your money goes.",budget:"Plan your spending with purpose.",goals:"Make room for what matters.",learn:"Build your money confidence."})[id]}
+$("currency").addEventListener("change",e=>{state.currency=e.target.value;save()});
+$("txForm").addEventListener("submit",e=>{e.preventDefault();let amount=Number($("txAmount").value);if(!(amount>0))return;state.transactions.push({type:$("txType").value,amount,name:$("txName").value.trim(),category:$("txCategory").value,date:new Date().toISOString()});e.target.reset();save();toast("Transaction added")});
+$("budgetForm").addEventListener("submit",e=>{e.preventDefault();let category=$("budgetCategory").value,limit=Number($("budgetLimit").value);if(!(limit>0))return;let old=state.budgets.find(b=>b.category===category);if(old)old.limit=limit;else state.budgets.push({category,limit});e.target.reset();save();toast("Budget saved")});
+$("goalForm").addEventListener("submit",e=>{e.preventDefault();let target=Number($("goalTarget").value),saved=Number($("goalSaved").value||0);if(!(target>0)||saved<0)return;state.goals.push({name:$("goalName").value.trim(),target,saved});e.target.reset();$("goalSaved").value=0;save();toast("Savings goal created")});
+render();
+</script>
+</body></html>
